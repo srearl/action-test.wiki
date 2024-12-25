@@ -2,8 +2,7 @@ Welcome to the action-test wiki!
 some text  
 some text  
 some text  
-[link to end](#end-text)  
-[[[link to end|#end-text)]]  
+[link to end](#end-text)  <!-- links to end-text in this page -->
 some text  
 some text  
 some text  
@@ -97,5 +96,3 @@ some text
 some text  
 some text  
 ##### end text  
-[link to start](#start-text)  
-[[link to start|#start-text]]  
