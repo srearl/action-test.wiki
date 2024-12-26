@@ -1,0 +1,33 @@
+---
+title: "Human Indicators"
+author: "CAP LTER"
+format: gfm
+---
+
+```{r}
+#| eval: true
+#| label: db-configuration_local
+#| echo: false
+
+source("~/Documents/localSettings/pg_local.R")
+pg <- pg_local_connect(db = "caplter")
+```
+
+```{r}
+#| eval: true
+#| label: table-constraints
+#| echo: false
+
+DBI::dbGetQuery(
+  conn      = pg,
+  statement = "
+SELECT
+  conname,
+  pg_catalog.pg_get_constraintdef(r.oid, true) as condef
+FROM pg_catalog.pg_constraint r
+WHERE r.conrelid in ('survey200.human_indicators'::regclass)
+;
+"
+) |>
+gt::gt()
+```
