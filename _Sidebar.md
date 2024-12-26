@@ -1,1 +1,1 @@
-# Home
+[[tables|tables]]
