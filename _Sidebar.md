@@ -1,3 +1,2 @@
-[[home|Home]]
-
+[[home|Home]]  
 [[tables|tables]]
