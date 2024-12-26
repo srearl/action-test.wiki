@@ -1,421 +1,79 @@
 # Human Indicators
 CAP LTER
 
-    Loading required package: DBI
+description
 
-<div id="jemgbynxhb" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#jemgbynxhb table {
-  font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
-&#10;#jemgbynxhb thead, #jemgbynxhb tbody, #jemgbynxhb tfoot, #jemgbynxhb tr, #jemgbynxhb td, #jemgbynxhb th {
-  border-style: none;
-}
-&#10;#jemgbynxhb p {
-  margin: 0;
-  padding: 0;
-}
-&#10;#jemgbynxhb .gt_table {
-  display: table;
-  border-collapse: collapse;
-  line-height: normal;
-  margin-left: auto;
-  margin-right: auto;
-  color: #333333;
-  font-size: 16px;
-  font-weight: normal;
-  font-style: normal;
-  background-color: #FFFFFF;
-  width: auto;
-  border-top-style: solid;
-  border-top-width: 2px;
-  border-top-color: #A8A8A8;
-  border-right-style: none;
-  border-right-width: 2px;
-  border-right-color: #D3D3D3;
-  border-bottom-style: solid;
-  border-bottom-width: 2px;
-  border-bottom-color: #A8A8A8;
-  border-left-style: none;
-  border-left-width: 2px;
-  border-left-color: #D3D3D3;
-}
-&#10;#jemgbynxhb .gt_caption {
-  padding-top: 4px;
-  padding-bottom: 4px;
-}
-&#10;#jemgbynxhb .gt_title {
-  color: #333333;
-  font-size: 125%;
-  font-weight: initial;
-  padding-top: 4px;
-  padding-bottom: 4px;
-  padding-left: 5px;
-  padding-right: 5px;
-  border-bottom-color: #FFFFFF;
-  border-bottom-width: 0;
-}
-&#10;#jemgbynxhb .gt_subtitle {
-  color: #333333;
-  font-size: 85%;
-  font-weight: initial;
-  padding-top: 3px;
-  padding-bottom: 5px;
-  padding-left: 5px;
-  padding-right: 5px;
-  border-top-color: #FFFFFF;
-  border-top-width: 0;
-}
-&#10;#jemgbynxhb .gt_heading {
-  background-color: #FFFFFF;
-  text-align: center;
-  border-bottom-color: #FFFFFF;
-  border-left-style: none;
-  border-left-width: 1px;
-  border-left-color: #D3D3D3;
-  border-right-style: none;
-  border-right-width: 1px;
-  border-right-color: #D3D3D3;
-}
-&#10;#jemgbynxhb .gt_bottom_border {
-  border-bottom-style: solid;
-  border-bottom-width: 2px;
-  border-bottom-color: #D3D3D3;
-}
-&#10;#jemgbynxhb .gt_col_headings {
-  border-top-style: solid;
-  border-top-width: 2px;
-  border-top-color: #D3D3D3;
-  border-bottom-style: solid;
-  border-bottom-width: 2px;
-  border-bottom-color: #D3D3D3;
-  border-left-style: none;
-  border-left-width: 1px;
-  border-left-color: #D3D3D3;
-  border-right-style: none;
-  border-right-width: 1px;
-  border-right-color: #D3D3D3;
-}
-&#10;#jemgbynxhb .gt_col_heading {
-  color: #333333;
-  background-color: #FFFFFF;
-  font-size: 100%;
-  font-weight: normal;
-  text-transform: inherit;
-  border-left-style: none;
-  border-left-width: 1px;
-  border-left-color: #D3D3D3;
-  border-right-style: none;
-  border-right-width: 1px;
-  border-right-color: #D3D3D3;
-  vertical-align: bottom;
-  padding-top: 5px;
-  padding-bottom: 6px;
-  padding-left: 5px;
-  padding-right: 5px;
-  overflow-x: hidden;
-}
-&#10;#jemgbynxhb .gt_column_spanner_outer {
-  color: #333333;
-  background-color: #FFFFFF;
-  font-size: 100%;
-  font-weight: normal;
-  text-transform: inherit;
-  padding-top: 0;
-  padding-bottom: 0;
-  padding-left: 4px;
-  padding-right: 4px;
-}
-&#10;#jemgbynxhb .gt_column_spanner_outer:first-child {
-  padding-left: 0;
-}
-&#10;#jemgbynxhb .gt_column_spanner_outer:last-child {
-  padding-right: 0;
-}
-&#10;#jemgbynxhb .gt_column_spanner {
-  border-bottom-style: solid;
-  border-bottom-width: 2px;
-  border-bottom-color: #D3D3D3;
-  vertical-align: bottom;
-  padding-top: 5px;
-  padding-bottom: 5px;
-  overflow-x: hidden;
-  display: inline-block;
-  width: 100%;
-}
-&#10;#jemgbynxhb .gt_spanner_row {
-  border-bottom-style: hidden;
-}
-&#10;#jemgbynxhb .gt_group_heading {
-  padding-top: 8px;
-  padding-bottom: 8px;
-  padding-left: 5px;
-  padding-right: 5px;
-  color: #333333;
-  background-color: #FFFFFF;
-  font-size: 100%;
-  font-weight: initial;
-  text-transform: inherit;
-  border-top-style: solid;
-  border-top-width: 2px;
-  border-top-color: #D3D3D3;
-  border-bottom-style: solid;
-  border-bottom-width: 2px;
-  border-bottom-color: #D3D3D3;
-  border-left-style: none;
-  border-left-width: 1px;
-  border-left-color: #D3D3D3;
-  border-right-style: none;
-  border-right-width: 1px;
-  border-right-color: #D3D3D3;
-  vertical-align: middle;
-  text-align: left;
-}
-&#10;#jemgbynxhb .gt_empty_group_heading {
-  padding: 0.5px;
-  color: #333333;
-  background-color: #FFFFFF;
-  font-size: 100%;
-  font-weight: initial;
-  border-top-style: solid;
-  border-top-width: 2px;
-  border-top-color: #D3D3D3;
-  border-bottom-style: solid;
-  border-bottom-width: 2px;
-  border-bottom-color: #D3D3D3;
-  vertical-align: middle;
-}
-&#10;#jemgbynxhb .gt_from_md > :first-child {
-  margin-top: 0;
-}
-&#10;#jemgbynxhb .gt_from_md > :last-child {
-  margin-bottom: 0;
-}
-&#10;#jemgbynxhb .gt_row {
-  padding-top: 8px;
-  padding-bottom: 8px;
-  padding-left: 5px;
-  padding-right: 5px;
-  margin: 10px;
-  border-top-style: solid;
-  border-top-width: 1px;
-  border-top-color: #D3D3D3;
-  border-left-style: none;
-  border-left-width: 1px;
-  border-left-color: #D3D3D3;
-  border-right-style: none;
-  border-right-width: 1px;
-  border-right-color: #D3D3D3;
-  vertical-align: middle;
-  overflow-x: hidden;
-}
-&#10;#jemgbynxhb .gt_stub {
-  color: #333333;
-  background-color: #FFFFFF;
-  font-size: 100%;
-  font-weight: initial;
-  text-transform: inherit;
-  border-right-style: solid;
-  border-right-width: 2px;
-  border-right-color: #D3D3D3;
-  padding-left: 5px;
-  padding-right: 5px;
-}
-&#10;#jemgbynxhb .gt_stub_row_group {
-  color: #333333;
-  background-color: #FFFFFF;
-  font-size: 100%;
-  font-weight: initial;
-  text-transform: inherit;
-  border-right-style: solid;
-  border-right-width: 2px;
-  border-right-color: #D3D3D3;
-  padding-left: 5px;
-  padding-right: 5px;
-  vertical-align: top;
-}
-&#10;#jemgbynxhb .gt_row_group_first td {
-  border-top-width: 2px;
-}
-&#10;#jemgbynxhb .gt_row_group_first th {
-  border-top-width: 2px;
-}
-&#10;#jemgbynxhb .gt_summary_row {
-  color: #333333;
-  background-color: #FFFFFF;
-  text-transform: inherit;
-  padding-top: 8px;
-  padding-bottom: 8px;
-  padding-left: 5px;
-  padding-right: 5px;
-}
-&#10;#jemgbynxhb .gt_first_summary_row {
-  border-top-style: solid;
-  border-top-color: #D3D3D3;
-}
-&#10;#jemgbynxhb .gt_first_summary_row.thick {
-  border-top-width: 2px;
-}
-&#10;#jemgbynxhb .gt_last_summary_row {
-  padding-top: 8px;
-  padding-bottom: 8px;
-  padding-left: 5px;
-  padding-right: 5px;
-  border-bottom-style: solid;
-  border-bottom-width: 2px;
-  border-bottom-color: #D3D3D3;
-}
-&#10;#jemgbynxhb .gt_grand_summary_row {
-  color: #333333;
-  background-color: #FFFFFF;
-  text-transform: inherit;
-  padding-top: 8px;
-  padding-bottom: 8px;
-  padding-left: 5px;
-  padding-right: 5px;
-}
-&#10;#jemgbynxhb .gt_first_grand_summary_row {
-  padding-top: 8px;
-  padding-bottom: 8px;
-  padding-left: 5px;
-  padding-right: 5px;
-  border-top-style: double;
-  border-top-width: 6px;
-  border-top-color: #D3D3D3;
-}
-&#10;#jemgbynxhb .gt_last_grand_summary_row_top {
-  padding-top: 8px;
-  padding-bottom: 8px;
-  padding-left: 5px;
-  padding-right: 5px;
-  border-bottom-style: double;
-  border-bottom-width: 6px;
-  border-bottom-color: #D3D3D3;
-}
-&#10;#jemgbynxhb .gt_striped {
-  background-color: rgba(128, 128, 128, 0.05);
-}
-&#10;#jemgbynxhb .gt_table_body {
-  border-top-style: solid;
-  border-top-width: 2px;
-  border-top-color: #D3D3D3;
-  border-bottom-style: solid;
-  border-bottom-width: 2px;
-  border-bottom-color: #D3D3D3;
-}
-&#10;#jemgbynxhb .gt_footnotes {
-  color: #333333;
-  background-color: #FFFFFF;
-  border-bottom-style: none;
-  border-bottom-width: 2px;
-  border-bottom-color: #D3D3D3;
-  border-left-style: none;
-  border-left-width: 2px;
-  border-left-color: #D3D3D3;
-  border-right-style: none;
-  border-right-width: 2px;
-  border-right-color: #D3D3D3;
-}
-&#10;#jemgbynxhb .gt_footnote {
-  margin: 0px;
-  font-size: 90%;
-  padding-top: 4px;
-  padding-bottom: 4px;
-  padding-left: 5px;
-  padding-right: 5px;
-}
-&#10;#jemgbynxhb .gt_sourcenotes {
-  color: #333333;
-  background-color: #FFFFFF;
-  border-bottom-style: none;
-  border-bottom-width: 2px;
-  border-bottom-color: #D3D3D3;
-  border-left-style: none;
-  border-left-width: 2px;
-  border-left-color: #D3D3D3;
-  border-right-style: none;
-  border-right-width: 2px;
-  border-right-color: #D3D3D3;
-}
-&#10;#jemgbynxhb .gt_sourcenote {
-  font-size: 90%;
-  padding-top: 4px;
-  padding-bottom: 4px;
-  padding-left: 5px;
-  padding-right: 5px;
-}
-&#10;#jemgbynxhb .gt_left {
-  text-align: left;
-}
-&#10;#jemgbynxhb .gt_center {
-  text-align: center;
-}
-&#10;#jemgbynxhb .gt_right {
-  text-align: right;
-  font-variant-numeric: tabular-nums;
-}
-&#10;#jemgbynxhb .gt_font_normal {
-  font-weight: normal;
-}
-&#10;#jemgbynxhb .gt_font_bold {
-  font-weight: bold;
-}
-&#10;#jemgbynxhb .gt_font_italic {
-  font-style: italic;
-}
-&#10;#jemgbynxhb .gt_super {
-  font-size: 65%;
-}
-&#10;#jemgbynxhb .gt_footnote_marks {
-  font-size: 75%;
-  vertical-align: 0.4em;
-  position: initial;
-}
-&#10;#jemgbynxhb .gt_asterisk {
-  font-size: 100%;
-  vertical-align: 0;
-}
-&#10;#jemgbynxhb .gt_indent_1 {
-  text-indent: 5px;
-}
-&#10;#jemgbynxhb .gt_indent_2 {
-  text-indent: 10px;
-}
-&#10;#jemgbynxhb .gt_indent_3 {
-  text-indent: 15px;
-}
-&#10;#jemgbynxhb .gt_indent_4 {
-  text-indent: 20px;
-}
-&#10;#jemgbynxhb .gt_indent_5 {
-  text-indent: 25px;
-}
-&#10;#jemgbynxhb .katex-display {
-  display: inline-flex !important;
-  margin-bottom: 0.75em !important;
-}
-&#10;#jemgbynxhb div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
-  height: 0px !important;
-}
-</style>
+|  |
+|:---|
+| The presence of features or characteristics that are reflective of human presence or activity at the study plot. |
+
+columns
+
+| column_name | description |
+|:---|:---|
+| human_survey_id | NA |
+| survey_id | foreign key references sampling_events table |
+| vegetation_rope_length | s2015 changed name from rope_length, length of the plants intersecting the transect rope in centimeters |
+| human_presence_of_path | s2015 column name changed from path, changed data type from varchar |
+| human_footprints | s2015 column name changed from footprints |
+| human_bike_tracks | s2015 column name changed from bike_tracks |
+| human_off_road_vehicle | s2015 column name changed from off_road_vehicle |
+| human_small_litter | s2015 column name changed from small_litter |
+| human_dumped_trash_bags | s2015 column name changed from dumped_trash_bags |
+| human_abandoned_vehicles | s2015 column name changed from abandoned_vehicles |
+| human_graffiti | s2015 column name changed from graffiti |
+| human_injured_plants | s2015 column name changed from injured_plants |
+| human_informal_play | s2015 column name changed from informal_play |
+| human_informal_recreation | s2015 column name changed from informal_recreation |
+| human_informal_living | s2015 column name changed from informal_living |
+| human_sports_equipment | s2015 column name changed from sports_equipment |
+| human_number_cars | Number of cars visible within x meters of the plot |
+| human_number_motorcycles | s2015 column name changed from number_motorcycles |
+| human_number_bycicles | s2015 column name changed from number_bycicles |
+| human_number_houses | s2015 column name changed from number_houses |
+| human_number_rvs | s2015 column name changed from number_rv |
+| human_social_class | s2015 column name changed from social_class_plot |
+| appears_maintained | data juggle in s2015 to fix split data between survey years 2000 and 2010, changed name from well_maintained |
+| appears_professional | data juggle in s2015 to fix split data between survey years 2000 and 2010, changed name from professionally |
+| appears_healthy | data juggle in s2015 to fix split data between survey years 2000 and 2010, changed name from healthy |
+| appears_injured | data juggle in s2015 to fix split data between survey years 2000 and 2010, changed name from injury |
+| presence_of_open_ground | s2015 changed column name from cover_open_ground and data from char(3) |
+| presence_of_trees | s2015 changed column name from cover_trees and data from char(3) |
+| presence_of_shrubs | s2015 changed column name from cover_shrubs and data from char(3) |
+| presence_of_cacti_succ | s2015 changed column name from cover_cacti_succ and data from char(3) |
+| presence_of_lawn | s2015 changed column name from cover_lawn and data from char(3) |
+| presence_of_herbacous_ground | s2015 changed column name from cover_herbacous_ground and data from char(3) |
+| presence_of_other | s2015 changed column name from cover_other and data from char(3) |
+| presence_of_hand_water | s2015 changed column names, merged data from split data where the same from s2000 to s2010 |
+| presence_of_drip_water | s2015 changed column names, merged data from split data where the same from s2000 to s2010 |
+| presence_of_overhead_water | s2015 changed column names, merged data from split data where the same from s2000 to s2010 |
+| presence_of_flood_water | s2015 changed column names, merged data from split data where the same from s2000 to s2010 |
+| presence_of_subterranean_water | s2015 changed column names, merged data from split data where the same from s2000 to s2010 |
+| presence_of_no_water | s2015 changed column names, merged data from split data where the same from s2000 to s2010 |
+| presence_of_pervious_irrigation | s2015 changed column names, merged data from split data where the same from s2000 to s2010 |
+| weather_on_the_day | s2015 changed column name from todays_weather |
+| weather_recent_rain_notes | s2015 changed column name from recent_rain, data type from varchar(100) |
+| general_description | s2015 changed column name from description, data type from varchar(250) |
+| timestamp_val | NA |
+| street_address | NA |
+| residence_type | moved from the HIP table as of the 2023 survey so (historically) applies only to parcels |
+
+constraints
 
 | conname | condef |
-|----|----|
-| check_human_abandoned_vehicles | CHECK (human_abandoned_vehicles::text = ANY (ARRAY\['none'::character varying::text, 'some'::character varying::text, 'many'::character varying::text\])) |
-| check_human_bike_tracks | CHECK (human_bike_tracks::text = ANY (ARRAY\['none'::character varying::text, 'some'::character varying::text, 'many'::character varying::text\])) |
-| check_human_dumped_trash_bags | CHECK (human_dumped_trash_bags::text = ANY (ARRAY\['none'::character varying::text, 'some'::character varying::text, 'many'::character varying::text\])) |
-| check_human_footprints | CHECK (human_footprints::text = ANY (ARRAY\['none'::character varying::text, 'some'::character varying::text, 'many'::character varying::text\])) |
-| check_human_graffiti | CHECK (human_graffiti::text = ANY (ARRAY\['none'::character varying::text, 'some'::character varying::text, 'many'::character varying::text\])) |
-| check_human_informal_living | CHECK (human_informal_living::text = ANY (ARRAY\['none'::character varying::text, 'some'::character varying::text, 'many'::character varying::text\])) |
-| check_human_informal_play | CHECK (human_informal_play::text = ANY (ARRAY\['none'::character varying::text, 'some'::character varying::text, 'many'::character varying::text\])) |
-| check_human_informal_recreation | CHECK (human_informal_recreation::text = ANY (ARRAY\['none'::character varying::text, 'some'::character varying::text, 'many'::character varying::text\])) |
-| check_human_injured_plants | CHECK (human_injured_plants::text = ANY (ARRAY\['none'::character varying::text, 'some'::character varying::text, 'many'::character varying::text\])) |
-| check_human_off_road_vehicle | CHECK (human_off_road_vehicle::text = ANY (ARRAY\['none'::character varying::text, 'some'::character varying::text, 'many'::character varying::text\])) |
-| check_human_small_litter | CHECK (human_small_litter::text = ANY (ARRAY\['none'::character varying::text, 'some'::character varying::text, 'many'::character varying::text\])) |
-| check_human_sports_equipment | CHECK (human_sports_equipment::text = ANY (ARRAY\['none'::character varying::text, 'some'::character varying::text, 'many'::character varying::text\])) |
+|:---|:---|
+| check_human_abandoned_vehicles | CHECK (human_abandoned_vehicles::text = ANY (ARRAY\[‘none’::character varying::text, ‘some’::character varying::text, ‘many’::character varying::text\])) |
+| check_human_bike_tracks | CHECK (human_bike_tracks::text = ANY (ARRAY\[‘none’::character varying::text, ‘some’::character varying::text, ‘many’::character varying::text\])) |
+| check_human_dumped_trash_bags | CHECK (human_dumped_trash_bags::text = ANY (ARRAY\[‘none’::character varying::text, ‘some’::character varying::text, ‘many’::character varying::text\])) |
+| check_human_footprints | CHECK (human_footprints::text = ANY (ARRAY\[‘none’::character varying::text, ‘some’::character varying::text, ‘many’::character varying::text\])) |
+| check_human_graffiti | CHECK (human_graffiti::text = ANY (ARRAY\[‘none’::character varying::text, ‘some’::character varying::text, ‘many’::character varying::text\])) |
+| check_human_informal_living | CHECK (human_informal_living::text = ANY (ARRAY\[‘none’::character varying::text, ‘some’::character varying::text, ‘many’::character varying::text\])) |
+| check_human_informal_play | CHECK (human_informal_play::text = ANY (ARRAY\[‘none’::character varying::text, ‘some’::character varying::text, ‘many’::character varying::text\])) |
+| check_human_informal_recreation | CHECK (human_informal_recreation::text = ANY (ARRAY\[‘none’::character varying::text, ‘some’::character varying::text, ‘many’::character varying::text\])) |
+| check_human_injured_plants | CHECK (human_injured_plants::text = ANY (ARRAY\[‘none’::character varying::text, ‘some’::character varying::text, ‘many’::character varying::text\])) |
+| check_human_off_road_vehicle | CHECK (human_off_road_vehicle::text = ANY (ARRAY\[‘none’::character varying::text, ‘some’::character varying::text, ‘many’::character varying::text\])) |
+| check_human_small_litter | CHECK (human_small_litter::text = ANY (ARRAY\[‘none’::character varying::text, ‘some’::character varying::text, ‘many’::character varying::text\])) |
+| check_human_sports_equipment | CHECK (human_sports_equipment::text = ANY (ARRAY\[‘none’::character varying::text, ‘some’::character varying::text, ‘many’::character varying::text\])) |
 | human_indicators_human_survey_id_pkey | PRIMARY KEY (human_survey_id) |
 | unique_human_indicators_survey_id | UNIQUE (survey_id) |
 | human_indicators_survey_id_fkey | FOREIGN KEY (survey_id) REFERENCES survey200.sampling_events(survey_id) |
-
-</div>

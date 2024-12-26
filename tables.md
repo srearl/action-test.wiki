@@ -5,7 +5,6 @@ some text
 some text  
 some text  
 some text  
-some text  
 
 ```sql
 -- constraint name only
@@ -14,6 +13,8 @@ FROM information_schema.table_constraints
 WHERE table_name = 'human_indicators'
 ;
 ```
+
+some text
 
 ```sql
 -- constraint name and definition
@@ -31,21 +32,7 @@ some text
 some text  
 some text  
 some text  
-some text  
-some text  
-some text  
-some text  
-some text  
-some text  
-some text  
-some text  
-some text  
-some text  
-some text  
-some text  
-some text  
-some text  
-some text  
+
 [[link to home|Home]]   <!-- links to Home -->
 
 [[link to home md|Home.md]]    <!-- links to Home.md file -->
