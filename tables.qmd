@@ -1,0 +1,206 @@
+---
+title: "tables"
+author: "CAP LTER"
+format: gfm
+message: false
+---
+
+```{r}
+#| include: false
+library(DBI)
+library(knitr)
+```
+
+```{r}
+#| eval: true
+#| label: db-configuration_local
+#| echo: false
+
+source("~/Documents/localSettings/pg_local.R")
+pg <- pg_local_connect(db = "caplter")
+```
+
+```{r}
+#| eval: true
+#| label: tables-inventory
+#| echo: false
+
+tables <- DBI::dbGetQuery(
+  conn      = pg,
+  statement = "
+  SELECT
+    tablename
+  FROM
+    pg_catalog.pg_tables
+  WHERE
+    pg_tables.schemaname = 'survey200'
+  ORDER BY
+    tablename
+  LIMIT 3
+  ;
+  "
+)
+```
+
+```{r}
+#| eval: false
+#| label: loop
+
+purrr::walk(
+  tables$tablename,
+  ~ cat(
+    glue::glue(
+      "## {toupper(.x)}\n\n",
+      "### Description\n\n",
+      "```{{r
+      table-description,
+      echo = FALSE
+DBI::dbGetQuery(
+  conn      = pg,
+  statement = \"
+  SELECT
+    -- table_schema,
+    -- table_name,
+    OBJ_DESCRIPTION(CONCAT(table_schema, '.', table_name)::regclass) AS description
+  FROM information_schema.tables
+  WHERE
+    table_schema = 'survey200' AND
+    table_name = {.x}
+  ;
+  \"
+) |>
+  knitr::kable(
+    format    = \"markdown\",
+    col.names = NULL
+  )
+      }}```\n\n",
+      "### Columns\n\n",
+      "```{{r table-columns, echo = FALSE}}```\n\n",
+      "### Constraints\n\n",
+      "```{{r table-constraints, echo = FALSE}}```\n\n"
+    )
+  )
+)
+```
+
+
+```{r}
+#| eval: true
+#| label: loopy
+
+purrr::walk(
+  tables$tablename,
+  ~ cat(
+    glue::glue(
+      "## {toupper(.x)}\n\n",
+      "### Description\n\n",
+      "```{{r
+      table-description,
+      echo = FALSE
+DBI::dbGetQuery(
+  conn      = pg,
+  statement = \"
+  SELECT
+    -- table_schema,
+    -- table_name,
+    OBJ_DESCRIPTION(CONCAT(table_schema, '.', table_name)::regclass) AS description
+  FROM information_schema.tables
+  WHERE
+    table_schema = 'survey200' AND
+    table_name = {.x}
+  ;
+  \"
+) |>
+  knitr::kable(
+    format    = \"markdown\",
+    col.names = NULL
+  )
+      }}```\n\n",
+      "### Columns\n\n",
+      "```{{r table-columns, echo = FALSE}}```\n\n",
+      "### Constraints\n\n",
+      "```{{r table-constraints, echo = FALSE}}```\n\n"
+    )
+  )
+)
+```
+
+
+description
+
+```{r}
+#| eval: true
+#| label: table-description
+#| echo: false
+
+DBI::dbGetQuery(
+  conn      = pg,
+  statement = "
+  SELECT
+    -- table_schema,
+    -- table_name,
+    OBJ_DESCRIPTION(CONCAT(table_schema, '.', table_name)::regclass) AS description
+  FROM information_schema.tables
+  WHERE
+    table_schema = 'survey200' AND
+    table_name = 'human_indicators'
+  ;
+  "
+) |>
+  knitr::kable(
+    format    = "markdown",
+    col.names = NULL
+  )
+```
+
+columns
+
+```{r}
+#| eval: false
+#| label: table-columns
+#| echo: false
+
+DBI::dbGetQuery(
+  conn      = pg,
+  statement = "
+  SELECT
+    -- c.table_schema,
+    -- c.table_name,
+    c.column_name,
+    COL_DESCRIPTION(CONCAT(c.table_schema, '.', c.table_name)::regclass, ordinal_position) AS description
+  FROM information_schema.columns as c
+  JOIN information_schema.tables as t
+    ON t.table_catalog = c.table_catalog
+    AND t.table_schema = c.table_schema
+    AND t.table_name   = c.table_name
+  WHERE
+    c.table_schema = 'survey200' AND
+    t.table_name   = 'human_indicators'
+  ORDER BY
+    c.ordinal_position
+  ;
+  "
+) |>
+knitr::kable()
+```
+
+constraints
+
+```{r}
+#| eval: false
+#| label: table-constraints
+#| echo: false
+
+DBI::dbGetQuery(
+  conn      = pg,
+  statement = "
+  SELECT
+    conname,
+    pg_catalog.pg_get_constraintdef(pg_constraint.oid, true) AS condef
+  FROM pg_catalog.pg_constraint
+  WHERE pg_constraint.conrelid IN ('survey200.human_indicators'::regclass)
+  ;
+  "
+) |>
+knitr::kable()
+```

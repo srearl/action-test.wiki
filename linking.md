@@ -26,6 +26,24 @@ WHERE r.conrelid in ('survey200.human_indicators'::regclass)
 ;
 ```
 
+
+```sql
+-- tables and views
+
+SELECT
+  tablename
+FROM
+  pg_catalog.pg_tables
+WHERE
+  pg_tables.schemaname = 'survey200'
+ORDER BY
+  tablename
+;
+
+SELECT * FROM pg_catalog.pg_views WHERE pg_views.schemaname = 'survey200' ;
+```
+
+
 some text  
 some text  
 some text  
