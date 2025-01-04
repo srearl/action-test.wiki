@@ -1,0 +1,62 @@
+---
+format: gfm
+message: false
+number-sections: false
+---
+
+```{r}
+#| include: false
+library(DBI)
+library(knitr)
+```
+
+```{r}
+#| eval: true
+#| label: db-configuration_local
+#| echo: false
+
+source("~/Documents/localSettings/pg_local.R")
+pg <- pg_local_connect(db = "caplter")
+```
+
+```{r}
+#| eval: true
+#| label: tables-inventory
+#| echo: false
+
+tables <- DBI::dbGetQuery(
+  conn      = pg,
+  statement = "
+  SELECT
+    tablename
+  FROM
+    pg_catalog.pg_tables
+  WHERE
+    pg_tables.schemaname = 'survey200'
+  ORDER BY
+    tablename
+  OFFSET 3
+  LIMIT 3
+  ;
+  "
+)
+```
+
+[[home|Home]]  
+[[tables|tables]]
+
+```{r}
+#| eval: true
+#| label: toc-tables
+#| echo: false
+#| output: asis
+
+for (table in tables$tablename) {
+
+  cat(
+    sep = "\n",
+    sprintf("\t- [[table-%s]]", table)
+  )
+
+}
+```

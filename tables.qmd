@@ -1,6 +1,5 @@
 ---
 title: "tables"
-author: "CAP LTER"
 format: gfm
 message: false
 number-sections: false
@@ -53,6 +52,8 @@ get_description <- function(table_name) {
 
   get_description_query <- glue::glue_sql("
   SELECT
+    -- table_schema,
+    -- table_name,
     OBJ_DESCRIPTION(CONCAT(table_schema, '.', table_name)::regclass) AS description
   FROM information_schema.tables
   WHERE
@@ -110,6 +111,33 @@ get_columns <- function(table_name) {
 
 ```{r}
 #| eval: true
+#| label: get_constraints
+#| echo: false
+
+get_constraints <- function(table_name) {
+
+  get_constraints_query <- glue::glue_sql("
+  SELECT
+    conname,
+    pg_catalog.pg_get_constraintdef(pg_constraint.oid, true) AS condef
+  FROM pg_catalog.pg_constraint
+  WHERE pg_constraint.conrelid IN ('survey200.human_indicators'::regclass)
+  ;
+  ",
+    .con = DBI::ANSI()
+  )
+
+  constraints <- DBI::dbGetQuery(
+    conn      = pg,
+    statement = get_constraints_query
+  )
+
+}
+```
+
+
+```{r}
+#| eval: true
 #| label: loop
 #| echo: false
 #| output: asis
@@ -125,9 +153,9 @@ for (table in tables$tablename) {
 
   description <- get_description(table) |>
     knitr::kable(
-      format = "markdown",
+      format    = "markdown",
       col.names = NULL,
-      caption = NULL
+      caption   = NULL
     )
 
   cat(
@@ -152,9 +180,9 @@ for (table in tables$tablename) {
 
   columns <- get_columns(table) |>
     knitr::kable(
-      format = "markdown",
+      format    = "markdown",
       col.names = NULL,
-      caption = NULL
+      caption   = NULL
     )
 
   cat(
@@ -170,6 +198,30 @@ for (table in tables$tablename) {
       )
     )
   )
+
+  # constraints
+
+  constraints <- get_constraints(table) |>
+    knitr::kable(
+      format    = "markdown",
+      col.names = NULL,
+      caption   = NULL
+    )
+
+  cat(
+    sep = "\n",
+    sprintf("*constraints: %s*", table),
+    knitr::knit_child(
+      quiet = TRUE,
+      text = c(
+        "```{r}",
+        "#| echo: false",
+        "constraints",
+        "```"
+      )
+    )
+  )
+
 }
 ```
 
