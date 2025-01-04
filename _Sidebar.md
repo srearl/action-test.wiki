@@ -23,3 +23,7 @@
     - [lawn quality](./tables/table-cv_parcel_lawn_quality)
     - [lawn quality|tables/table-cv_parcel_lawn_quality]
     - [[lawn quality|tables/table-cv_parcel_lawn_quality]]
+
+    - [[Table CV Parcel Landscape Type|tables#table-cv_parcel_landscape_type]]
+    - [[Table CV Parcel Lawn Health|tables#table-cv_parcel_lawn_health]]
+    - [[Table CV Parcel Lawn Quality|tables#table-cv_parcel_lawn_quality]]
