@@ -3,6 +3,7 @@ title: "tables"
 author: "CAP LTER"
 format: gfm
 message: false
+number-sections: false
 ---
 
 ```{r}
@@ -36,6 +37,7 @@ tables <- DBI::dbGetQuery(
     pg_tables.schemaname = 'survey200'
   ORDER BY
     tablename
+  OFFSET 3
   LIMIT 3
   ;
   "
@@ -43,93 +45,139 @@ tables <- DBI::dbGetQuery(
 ```
 
 ```{r}
-#| eval: false
-#| label: loop
+#| eval: true
+#| label: get_description
+#| echo: false
 
-purrr::walk(
-  tables$tablename,
-  ~ cat(
-    glue::glue(
-      "## {toupper(.x)}\n\n",
-      "### Description\n\n",
-      "```{{r
-      table-description,
-      echo = FALSE
-DBI::dbGetQuery(
-  conn      = pg,
-  statement = \"
+get_description <- function(table_name) {
+
+  get_description_query <- glue::glue_sql("
   SELECT
-    -- table_schema,
-    -- table_name,
     OBJ_DESCRIPTION(CONCAT(table_schema, '.', table_name)::regclass) AS description
   FROM information_schema.tables
   WHERE
     table_schema = 'survey200' AND
-    table_name = {.x}
+    table_name = { table_name }
   ;
-  \"
-) |>
-  knitr::kable(
-    format    = \"markdown\",
-    col.names = NULL
+  ",
+    .con = DBI::ANSI()
   )
-      }}```\n\n",
-      "### Columns\n\n",
-      "```{{r table-columns, echo = FALSE}}```\n\n",
-      "### Constraints\n\n",
-      "```{{r table-constraints, echo = FALSE}}```\n\n"
-    )
+
+  description <- DBI::dbGetQuery(
+    conn      = pg,
+    statement = get_description_query
   )
-)
+
+}
+```
+
+```{r}
+#| eval: true
+#| label: get_columns
+#| echo: false
+
+get_columns <- function(table_name) {
+
+  get_columns_query <- glue::glue_sql("
+  SELECT
+    -- c.table_schema,
+    -- c.table_name,
+    c.column_name,
+    COL_DESCRIPTION(CONCAT(c.table_schema, '.', c.table_name)::regclass, ordinal_position) AS description
+  FROM information_schema.columns as c
+  JOIN information_schema.tables as t
+    ON t.table_catalog = c.table_catalog
+    AND t.table_schema = c.table_schema
+    AND t.table_name   = c.table_name
+  WHERE
+    c.table_schema = 'survey200' AND
+    t.table_name   = { table_name }
+  ORDER BY
+    c.ordinal_position
+  ;
+  ",
+    .con = DBI::ANSI()
+  )
+
+  columns <- DBI::dbGetQuery(
+    conn      = pg,
+    statement = get_columns_query
+  )
+
+}
 ```
 
 
 ```{r}
 #| eval: true
-#| label: loopy
+#| label: loop
+#| echo: false
+#| output: asis
 
-purrr::walk(
-  tables$tablename,
-  ~ cat(
-    glue::glue(
-      "## {toupper(.x)}\n\n",
-      "### Description\n\n",
-      "```{{r
-      table-description,
-      echo = FALSE
-DBI::dbGetQuery(
-  conn      = pg,
-  statement = \"
-  SELECT
-    -- table_schema,
-    -- table_name,
-    OBJ_DESCRIPTION(CONCAT(table_schema, '.', table_name)::regclass) AS description
-  FROM information_schema.tables
-  WHERE
-    table_schema = 'survey200' AND
-    table_name = {.x}
-  ;
-  \"
-) |>
-  knitr::kable(
-    format    = \"markdown\",
-    col.names = NULL
+for (table in tables$tablename) {
+
+  cat(
+    sep = "\n",
+    sprintf("### table: %s", table)
   )
-      }}```\n\n",
-      "### Columns\n\n",
-      "```{{r table-columns, echo = FALSE}}```\n\n",
-      "### Constraints\n\n",
-      "```{{r table-constraints, echo = FALSE}}```\n\n"
+
+  # description
+
+  description <- get_description(table) |>
+    knitr::kable(
+      format = "markdown",
+      col.names = NULL,
+      caption = NULL
+    )
+
+  cat(
+    sep = "\n",
+    sprintf("*description: %s*", table),
+    knitr::knit_child(
+      quiet = TRUE,
+      text = c(
+        "```{r}",
+        "#| echo: false",
+        "#| number-sections: false",
+        "#| tbl-cap-location: top",
+        # sprintf("#| tbl-cap: %s-description", table),
+        # sprintf("#| label: tbl-%s-description", table),
+        "description",
+        "```"
+      )
     )
   )
-)
+
+  # columns
+
+  columns <- get_columns(table) |>
+    knitr::kable(
+      format = "markdown",
+      col.names = NULL,
+      caption = NULL
+    )
+
+  cat(
+    sep = "\n",
+    sprintf("*columns: %s*", table),
+    knitr::knit_child(
+      quiet = TRUE,
+      text = c(
+        "```{r}",
+        "#| echo: false",
+        "columns",
+        "```"
+      )
+    )
+  )
+}
 ```
 
 
 description
 
 ```{r}
-#| eval: true
+#| eval: false
 #| label: table-description
 #| echo: false
 

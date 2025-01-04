@@ -1,87 +1,58 @@
 # tables
 CAP LTER
 
-``` r
-purrr::walk(
-  tables$tablename,
-  ~ cat(
-    glue::glue(
-      "## {toupper(.x)}\n\n",
-      "### Description\n\n",
-      "```{{r
-      table-description,
-      echo = FALSE
-DBI::dbGetQuery(
-  conn      = pg,
-  statement = \"
-  SELECT
-    -- table_schema,
-    -- table_name,
-    OBJ_DESCRIPTION(CONCAT(table_schema, '.', table_name)::regclass) AS description
-  FROM information_schema.tables
-  WHERE
-    table_schema = 'survey200' AND
-    table_name = {.x}
-  ;
-  \"
-) |>
-  knitr::kable(
-    format    = \"markdown\",
-    col.names = NULL
-  )
-      }}```\n\n",
-      "### Columns\n\n",
-      "```{r table-columns, echo = FALSE}```\n\n",
-      "### Constraints\n\n",
-      "```{r table-constraints, echo = FALSE}```\n\n"
-    )
-  )
-)
-```
+### table: cv_parcel_landscape_type
 
-## ACTIVE_ADMIN_COMMENTS
-
-### Description
-
-`{r       table-description,       echo = FALSE DBI::dbGetQuery(   conn      = pg,   statement = "   SELECT     -- table_schema,     -- table_name,     OBJ_DESCRIPTION(CONCAT(table_schema, '.', table_name)::regclass) AS description   FROM information_schema.tables   WHERE     table_schema = 'survey200' AND     table_name = active_admin_comments   ;   " ) |>   knitr::kable(     format    = "markdown",     col.names = NULL   )       }`
-
-### Columns
-
-`{r table-columns, echo = FALSE}`
-
-### Constraints
-
-`{r table-constraints, echo = FALSE}` \## ADMIN_USERS
-
-### Description
-
-`{r       table-description,       echo = FALSE DBI::dbGetQuery(   conn      = pg,   statement = "   SELECT     -- table_schema,     -- table_name,     OBJ_DESCRIPTION(CONCAT(table_schema, '.', table_name)::regclass) AS description   FROM information_schema.tables   WHERE     table_schema = 'survey200' AND     table_name = admin_users   ;   " ) |>   knitr::kable(     format    = "markdown",     col.names = NULL   )       }`
-
-### Columns
-
-`{r table-columns, echo = FALSE}`
-
-### Constraints
-
-`{r table-constraints, echo = FALSE}` \## CV_PARCEL_AMOUNT_GRASS
-
-### Description
-
-`{r       table-description,       echo = FALSE DBI::dbGetQuery(   conn      = pg,   statement = "   SELECT     -- table_schema,     -- table_name,     OBJ_DESCRIPTION(CONCAT(table_schema, '.', table_name)::regclass) AS description   FROM information_schema.tables   WHERE     table_schema = 'survey200' AND     table_name = cv_parcel_amount_grass   ;   " ) |>   knitr::kable(     format    = "markdown",     col.names = NULL   )       }`
-
-### Columns
-
-`{r table-columns, echo = FALSE}`
-
-### Constraints
-
-`{r table-constraints, echo = FALSE}`
-
-description
+*description: cv_parcel_landscape_type*
 
 |  |
 |:---|
-| The presence of features or characteristics that are reflective of human presence or activity at the study plot. |
+| human_indicators_parcels controlled vocabulary look up table, expanded structure to add context for the research controls description |
+
+*columns: cv_parcel_landscape_type*
+
+|  |  |
+|:---|:---|
+| cv_landsc_type_id | NA |
+| cv_landsc_type_code | changed in the s2015, no longer the primary key for the table |
+| cv_landsc_type_description | added in s2015 |
+| timestamp_val | NA |
+
+### table: cv_parcel_lawn_health
+
+*description: cv_parcel_lawn_health*
+
+|  |
+|:---|
+| human_indicators_parcels controlled vocabulary look up table, expanded structure to add context for the research controls description |
+
+*columns: cv_parcel_lawn_health*
+
+|  |  |
+|:---|:---|
+| cv_lawn_health_id | NA |
+| cv_lawn_health_code | changed in the s2015, no longer the primary key for the table |
+| cv_lawn_health_description | added in s2015 |
+| timestamp_val | NA |
+
+### table: cv_parcel_lawn_quality
+
+*description: cv_parcel_lawn_quality*
+
+|  |
+|:---|
+| human_indicators_parcels controlled vocabulary look up table, expanded structure to add context for the research controls description |
+
+*columns: cv_parcel_lawn_quality*
+
+|  |  |
+|:---|:---|
+| cv_lawn_quality_id | NA |
+| cv_lawn_quality_code | changed in the s2015, no longer the primary key for the table |
+| cv_lawn_quality_description | added in s2015 |
+| timestamp_val | NA |
+
+description
 
 columns
 
