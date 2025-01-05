@@ -42,8 +42,8 @@ tables <- DBI::dbGetQuery(
 )
 ```
 
-[[home|Home]]  
-[[tables|tables]]
+- [home](Home)
+- [tables](tables)
 
 ```{r}
 #| eval: true
@@ -55,7 +55,7 @@ for (table in tables$tablename) {
 
   cat(
     sep = "\n",
-    sprintf("\t- [table: %s](tables#table-%s)", table, table)
+    sprintf("  - [table: %s](tables#table-%s)", table, table)
   )
 
 }
