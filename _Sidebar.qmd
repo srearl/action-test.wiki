@@ -55,7 +55,7 @@ for (table in tables$tablename) {
 
   cat(
     sep = "\n",
-    sprintf("\t- [[table-%s]]", table)
+    sprintf("\t- [table: %s](tables#%s)", table, table)
   )
 
 }
