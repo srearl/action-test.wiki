@@ -1,10 +1,8 @@
 
 
-- [home](Home)
+[home](Home)  
+[tables](tables)
 
-- [tables](tables)
-
-  - [table:
-    cv_parcel_landscape_type](tables#table-cv_parcel_landscape_type)
-  - [table: cv_parcel_lawn_health](tables#table-cv_parcel_lawn_health)
-  - [table: cv_parcel_lawn_quality](tables#table-cv_parcel_lawn_quality)
+    - [table: cv_parcel_landscape_type](tables#table-cv_parcel_landscape_type)
+    - [table: cv_parcel_lawn_health](tables#table-cv_parcel_lawn_health)
+    - [table: cv_parcel_lawn_quality](tables#table-cv_parcel_lawn_quality)

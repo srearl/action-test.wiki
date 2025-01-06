@@ -4,6 +4,9 @@ message: false
 number-sections: false
 ---
 
+[home](Home)  
+[tables](tables)
+
 ```{r}
 #| include: false
 library(DBI)
@@ -42,9 +45,6 @@ tables <- DBI::dbGetQuery(
 )
 ```
 
-- [home](Home)
-- [tables](tables)
-
 ```{r}
 #| eval: true
 #| label: toc-tables
@@ -54,8 +54,8 @@ tables <- DBI::dbGetQuery(
 for (table in tables$tablename) {
 
   cat(
-    sep = "\n",
-    sprintf("  - [table: %s](tables#table-%s)", table, table)
+    sprintf("\t- [table: %s](tables#table-%s)", table, table),
+    sep = "\n"
   )
 
 }
